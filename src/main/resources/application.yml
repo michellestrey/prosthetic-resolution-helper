@@ -1,0 +1,7 @@
+prh:
+  ollama:
+    base-url: http://localhost:11434
+    model: qwen2.5:1.5b   # run `ollama list` and use the exact name you have
+  rate-limit:
+    max-requests: 20
+    window-seconds: 60
