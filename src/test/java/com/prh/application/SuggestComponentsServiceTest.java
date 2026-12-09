@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 
 class SuggestComponentsServiceTest {
 
-    private static final ProstheticComponent COMPONENT =
-            new ProstheticComponent("T-1", "Test", "BONE_LEVEL", 1.0, 3.0, ProsthesisType.SCREW_RETAINED);
-
+	private static final ProstheticComponent COMPONENT = new ProstheticComponent(
+	        "T-1", "Test", "ABUTMENT", "RN", "SCREW_RETAINED", "ABUTMENT_LEVEL",
+	        null, null, null, null, null, null, null, null, null, null, false);
     private SuggestComponentsService service(CaseQuery interpreted) {
         return new SuggestComponentsService(msg -> interpreted, q -> List.of(COMPONENT));
     }

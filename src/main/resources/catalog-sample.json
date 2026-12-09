@@ -1,8 +1,15 @@
-[
-  {"code": "SAMPLE-001", "name": "Sample screw-retained abutment A", "implantSystem": "BONE_LEVEL",
-   "minGingivalHeightMm": 1.0, "maxGingivalHeightMm": 3.0, "prosthesisType": "SCREW_RETAINED"},
-  {"code": "SAMPLE-002", "name": "Sample screw-retained abutment B", "implantSystem": "BONE_LEVEL",
-   "minGingivalHeightMm": 3.0, "maxGingivalHeightMm": 5.0, "prosthesisType": "SCREW_RETAINED"},
-  {"code": "SAMPLE-003", "name": "Sample cemented abutment", "implantSystem": "BONE_LEVEL",
-   "minGingivalHeightMm": 1.0, "maxGingivalHeightMm": 4.0, "prosthesisType": "CEMENTED"}
-]
+{
+  "components": [
+    {"code": "SAMPLE-001", "name": "Sample screw-retained abutment", "category": "ABUTMENT",
+     "platform": "RN", "restoration": "SCREW_RETAINED", "level": "ABUTMENT_LEVEL",
+     "abutmentHeightMm": 4.0, "torqueNcm": 35, "verified": false},
+    {"code": "SAMPLE-002", "name": "Sample cemented abutment", "category": "ABUTMENT",
+     "platform": "RN", "restoration": "CEMENTED", "abutmentHeightMm": 5.5,
+     "torqueNcm": 35, "verified": false},
+    {"code": "SAMPLE-003", "name": "Sample angled abutment", "category": "ABUTMENT",
+     "platform": "RN", "restoration": "SCREW_OR_CEMENTED", "angulationDeg": 15,
+     "angleVariant": "A", "torqueNcm": 35, "verified": false},
+    {"code": "SAMPLE-004", "name": "Sample occlusal screw", "category": "SCREW",
+     "platform": "RN", "torqueNcm": 15, "verified": false}
+  ]
+}
