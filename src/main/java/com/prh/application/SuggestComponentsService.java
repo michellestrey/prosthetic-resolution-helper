@@ -35,8 +35,8 @@ public class SuggestComponentsService implements SuggestComponentsUseCase {
         }
 
         List<String> missing = new ArrayList<>();
-        if (query.gingivalHeightMm() == null) missing.add("gingival height (mm)");
-        if (query.prosthesisType() == null) missing.add("prosthesis type (screw-retained or cemented)");
+      //  if (query.gingivalHeightMm() == null) missing.add("gingival height (mm)");
+      //  if (query.prosthesisType() == null) missing.add("prosthesis type (screw-retained or cemented)");
         if (!missing.isEmpty()) {
             return ChatResult.of(ResultStatus.NEEDS_MORE_INFO, "Please inform: " + String.join(", ", missing) + ".");
         }

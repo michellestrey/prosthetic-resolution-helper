@@ -54,14 +54,13 @@ public class InMemoryComponentCatalog implements ComponentCatalogPort {
 
     @Override
     public List<ProstheticComponent> find(CaseQuery q) {
-        // Gingival height is not used: the catalog states no height range per component.
         return components.stream()
-                .filter(c -> "ABUTMENT".equals(c.category()))
-                .filter(c -> q.implantSystem() == null || matchesPlatform(c, q.implantSystem()))
-                .filter(c -> matchesRestoration(c, q.prosthesisType()))
+                .filter(c -> q.implantSystem() == null
+                        || matchesPlatform(c, q.implantSystem()))
+                .filter(c -> q.prosthesisType() == null
+                        || matchesRestoration(c, q.prosthesisType()))
                 .toList();
     }
-
     private static boolean matchesPlatform(ProstheticComponent c, String implantSystem) {
         return c.platform() != null && implantSystem.toUpperCase(Locale.ROOT).endsWith(c.platform());
     }

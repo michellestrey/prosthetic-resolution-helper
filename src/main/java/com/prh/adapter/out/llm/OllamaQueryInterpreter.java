@@ -26,8 +26,7 @@ public class OllamaQueryInterpreter implements QueryInterpreterPort {
             Reply ONLY with JSON in this exact shape:
             {"inScope": boolean, "implantSystem": string|null, "diameterMm": number|null,
              "gingivalHeightMm": number|null, "prosthesisType": "SCREW_RETAINED"|"CEMENTED"|null}
-            inScope is true only if the text asks about choosing a prosthetic/impression component for an implant.
-            Use null for anything not stated. Do not guess.
+            inScope is true if the user asks anything about Straumann implant prosthetic components, including component names, codes, indications, compatibility, impression transfers, open or closed trays, screws, abutments, analogs and scanbodies. The user may ask for information or a component code, not only for help choosing a component.
             """;
 
     private final RestClient client;
@@ -65,12 +64,14 @@ public class OllamaQueryInterpreter implements QueryInterpreterPort {
     private CaseQuery parse(String content) {
         try {
             JsonNode n = mapper.readTree(content);
+            log.info("Model output: {}", content);
             return new CaseQuery(
                     n.path("inScope").asBoolean(false),
                     safeText(n.path("implantSystem")),
                     number(n.path("diameterMm"), 1.0, 10.0),
                     number(n.path("gingivalHeightMm"), 0.0, 10.0),
                     prosthesisType(n.path("prosthesisType")));
+            
         } catch (Exception e) {
             log.warn("Model returned invalid JSON; treating as out of scope");
             return new CaseQuery(false, null, null, null, null);
